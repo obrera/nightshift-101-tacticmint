@@ -1,0 +1,6 @@
+services:
+  tacticmint:
+    build: .
+    environment:
+      PORT: "3000"
+      PUBLIC_BASE_URL: "https://tacticmint101.colmena.dev"

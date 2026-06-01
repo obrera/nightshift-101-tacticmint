@@ -8,7 +8,7 @@ export const appRouter = createBrowserRouter(
   [
     {
       children: [
-        { element: <Navigate replace to="/wallet" />, index: true },
+        { element: <Navigate replace to="/tacticmint" />, index: true },
         {
           lazy: () => import('@/about/feature/about-feature'),
           path: 'about',
@@ -16,6 +16,10 @@ export const appRouter = createBrowserRouter(
         {
           lazy: () => import('@/wallet/feature/wallet-feature'),
           path: 'wallet',
+        },
+        {
+          lazy: () => import('@/tacticmint/feature/tacticmint-feature'),
+          path: 'tacticmint',
         },
         {
           lazy: () => import('@/shell/feature/shell-not-found-feature'),
@@ -31,6 +35,11 @@ export const appRouter = createBrowserRouter(
                 title: 'Wallet',
                 to: '/wallet',
               },
+              {
+                description: 'Forge a tactical encounter blueprint with simulated mint readiness.',
+                title: 'TacticMint',
+                to: '/tacticmint',
+              },
             ],
           }),
           path: '*',
@@ -39,6 +48,7 @@ export const appRouter = createBrowserRouter(
       element: (
         <ShellFeature
           links={[
+            { label: 'TacticMint', to: '/tacticmint' },
             { label: 'Wallet', to: '/wallet' },
             { label: 'About', to: '/about' },
           ]}
